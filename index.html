@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SerangStock - Sistem Manajemen Inventory</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0f172a;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        /* Layar loading sementara sebelum iframe GAS selesai dimuat */
+        #loader {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            color: #f8fafc;
+            z-index: 10;
+            transition: opacity 0.4s ease;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(99, 102, 241, 0.25);
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 14px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Iframe penuh tanpa border */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+    <script>
+        // Didefinisikan di <head> agar selalu tersedia sebelum iframe selesai dimuat
+        window.hideLoader = function () {
+            const loader = document.getElementById('loader');
+            if (loader && loader.style.display !== 'none') {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 400);
+            }
+        };
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.5px;">Memuat SerangStock...</p>
+    </div>
+
+    <!-- GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT (/exec) ANDA -->
+    <iframe 
+        id="gas-frame"
+        src="https://script.google.com/macros/s/AKfycbzUmdfeuiwDfWId4m9f9ZbWmMvDGeBYH74eMTIEY1aFNxZELTaljR89EQoq9PQPpzAsKA/exec"
+        allow="clipboard-read; clipboard-write"
+        onload="window.hideLoader && window.hideLoader()">
+    </iframe>
+
+    <script>
+        // Fallback otomatis: sembunyikan loader maksimal setelah 6 detik jika iframe lambat merespons
+        setTimeout(() => {
+            if (typeof window.hideLoader === 'function') {
+                window.hideLoader();
+            }
+        }, 6000);
+    </script>
+</body>
+</html>
